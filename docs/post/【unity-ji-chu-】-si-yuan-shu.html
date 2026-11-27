@@ -147,7 +147,7 @@ v = Quaternion.AngleAxis(45, Vector3.up) * v;
 <meta property="og:url" content="https://linarisx.github.io/lynn.github.io/post/%E3%80%90unity-ji-chu-%E3%80%91-si-yuan-shu.html">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/206855738?v=4&size=64">
 <title>【unity基础】四元数</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -225,15 +225,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/e5d18617-fe1e-4b10-bdcd-f15cc8302e07"><img width="383" height="181" alt="Image" src="https://github.com/user-attachments/assets/e5d18617-fe1e-4b10-bdcd-f15cc8302e07" style="max-width: 100%; height: auto; max-height: 181px;; aspect-ratio: 383 / 181; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback"></a></p>
 <p><code class="notranslate">Quaternion q = new Quaternion(0, Mathf.Sin(30 * Mathf.Deg2Rad) * 1, 0, Mathf.Cos(30 * Mathf.Deg2Rad));</code><br>
 <strong><code class="notranslate">Quaternion q = Quaternion.AngleAxis(60, Vector3.up);</code></strong></p>
-<pre lang="c#" class="notranslate"><code class="notranslate">GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
-obj.transform.rotation = q;
-</code></pre>
+<div class="highlight highlight-source-cs"><pre class="notranslate"><span class="pl-smi">GameObject</span> <span class="pl-s1">obj</span> <span class="pl-c1">=</span> <span class="pl-s1">GameObject</span><span class="pl-kos">.</span><span class="pl-en">CreatePrimitive</span><span class="pl-kos">(</span><span class="pl-s1">PrimitiveType</span><span class="pl-kos">.</span><span class="pl-s1">Cube</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">obj</span><span class="pl-kos">.</span><span class="pl-s1">transform</span><span class="pl-kos">.</span><span class="pl-s1">rotation</span> <span class="pl-c1">=</span> <span class="pl-s1">q</span><span class="pl-kos">;</span></pre></div>
 <h3>四元数欧拉角的转换</h3>
 <p>欧拉转四元</p>
-<pre lang="c#" class="notranslate"><code class="notranslate">Quaternion q2 = Quaternion.Euler(60, 0, 0);
-GameObject obj2 = GameObject.CreatePrimitive(PrimitiveType.Cube);
-obj2.transform.rotation = q2;
-</code></pre>
+<div class="highlight highlight-source-cs"><pre class="notranslate"><span class="pl-smi">Quaternion</span> <span class="pl-s1">q2</span> <span class="pl-c1">=</span> <span class="pl-s1">Quaternion</span><span class="pl-kos">.</span><span class="pl-en">Euler</span><span class="pl-kos">(</span><span class="pl-c1">60</span><span class="pl-kos">,</span> <span class="pl-c1">0</span><span class="pl-kos">,</span> <span class="pl-c1">0</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">GameObject</span> <span class="pl-s1">obj2</span> <span class="pl-c1">=</span> <span class="pl-s1">GameObject</span><span class="pl-kos">.</span><span class="pl-en">CreatePrimitive</span><span class="pl-kos">(</span><span class="pl-s1">PrimitiveType</span><span class="pl-kos">.</span><span class="pl-s1">Cube</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">obj2</span><span class="pl-kos">.</span><span class="pl-s1">transform</span><span class="pl-kos">.</span><span class="pl-s1">rotation</span> <span class="pl-c1">=</span> <span class="pl-s1">q2</span><span class="pl-kos">;</span></pre></div>
 <p>四元转欧拉<br>
 <code class="notranslate">print(q2.eulerAngles);</code></p>
 <h2>四元数的常用用法</h2>
@@ -258,9 +256,8 @@ B.rotation = Quaternion.Slerp(startB, target.transform.rotation, time);
 <code class="notranslate">this.transform.rotation *= Quaternion.AngleAxis(60, Vector3.up);</code></p>
 <h3>旋转向量</h3>
 <p>旋转后的向量 = 四元数 * 向量</p>
-<pre lang="c#" class="notranslate"><code class="notranslate">Vector3 v = Vector3.forward;
-v = Quaternion.AngleAxis(45, Vector3.up) * v; 
-</code></pre></div>
+<div class="highlight highlight-source-cs"><pre class="notranslate"><span class="pl-smi">Vector3</span> <span class="pl-s1">v</span> <span class="pl-c1">=</span> <span class="pl-s1">Vector3</span><span class="pl-kos">.</span><span class="pl-s1">forward</span><span class="pl-kos">;</span>
+<span class="pl-s1">v</span> <span class="pl-c1">=</span> <span class="pl-s1">Quaternion</span><span class="pl-kos">.</span><span class="pl-en">AngleAxis</span><span class="pl-kos">(</span><span class="pl-c1">45</span><span class="pl-kos">,</span> <span class="pl-s1">Vector3</span><span class="pl-kos">.</span><span class="pl-s1">up</span><span class="pl-kos">)</span> <span class="pl-c1">*</span> <span class="pl-s1">v</span><span class="pl-kos">;</span> </pre></div></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
